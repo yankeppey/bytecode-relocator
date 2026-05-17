@@ -1,0 +1,28 @@
+[versions]
+bytecode-relocator = "0.1.0"
+
+# kotlin-metadata-jvm must match the Kotlin compiler version that produced the
+# .class files being rewritten (the schema can shift between Kotlin majors).
+# Bump when consumers move to a newer Kotlin; older Kotlin output is read-compatible.
+kotlin = "2.3.20"
+
+# Public AGP API surface for the AGP plugin: androidComponents.onVariants and
+# the Artifact API (ScopedArtifact.CLASSES). Stable since AGP 7.4. Pinned at
+# the lowest version that still exposes everything used here so the plugin can
+# be applied to projects on a wide range of AGP versions.
+agp = "8.0.0"
+
+# ASM for JVM bytecode read/write/remap.
+asm = "9.7.1"
+
+vanniktechMavenPublish = "0.36.0"
+
+[libraries]
+asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
+asm-commons = { module = "org.ow2.asm:asm-commons", version.ref = "asm" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+vanniktechMavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechMavenPublish" }
